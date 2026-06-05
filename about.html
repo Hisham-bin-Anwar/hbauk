@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About — Hisham</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<script>
+  (function () {
+    function apply(t) { document.documentElement.setAttribute("data-theme", t || "dark"); }
+    apply(localStorage.getItem("theme"));
+    window.addEventListener("storage", function (e) { if (e.key === "theme") apply(e.newValue); });
+  })();
+</script>
+</head>
+<body class="content-page">
+
+<!-- ============ ABOUT HERO ============ -->
+<section class="frame about-hero" data-screen-label="About / Hero">
+  <span class="reg br"></span>
+  <div class="eyebrow"><span class="dot"></span> About</div>
+  <h1>A student figuring out how the built world <em>holds together.</em></h1>
+</section>
+
+<!-- ============ ABOUT ME ============ -->
+<section class="frame section">
+  <div class="about-body">
+    <div class="sticky-k">// about me</div>
+    <div class="prose">
+      <p><strong>I'm Hisham</strong> — an undergraduate studying civil engineering. I spend most of my time learning how structures carry load, where they fail, and what it takes to design something that lasts longer than the people who built it.</p>
+      <p>Outside of coursework I'm curious about a lot of things: how cities are put together, why some buildings feel right and others don't, and the small structural details most people walk past without ever noticing.</p>
+      <p>This site is part portfolio, part notebook — a place to keep my work and the things I'm still figuring out. <span class="mono accent">(Replace this with your own words — it always reads better in your voice.)</span></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TWO COLUMN ============ -->
+<section class="frame section">
+  <div class="two-col">
+    <div>
+      <div class="sheet-label" style="margin-bottom:28px">Currently curious about</div>
+      <div class="curious-stack">
+        <div class="curious-card">
+          <h4>How cities grow</h4>
+          <p>The invisible logic behind why a place feels alive or empty — infrastructure as the quiet author of daily life.</p>
+        </div>
+        <div class="curious-card">
+          <h4>Material honesty</h4>
+          <p>Concrete, steel, timber — what each one wants to do, and what happens when you ask it to do otherwise.</p>
+        </div>
+        <div class="curious-card">
+          <h4>Building for the worst day</h4>
+          <p>Earthquakes, floods, fatigue. Designing for the failure that may never come, but might.</p>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="sheet-label" style="margin-bottom:28px">A few things about me</div>
+      <div class="facts">
+        <div class="fact"><span class="fk">Based in</span><span class="fv">[ your city ]</span></div>
+        <div class="fact"><span class="fk">Studying</span><span class="fv">Civil Engineering</span></div>
+        <div class="fact"><span class="fk">Class of</span><span class="fv">2027</span></div>
+        <div class="fact"><span class="fk">Reading</span><span class="fv">[ a book here ]</span></div>
+        <div class="fact"><span class="fk">Fuelled by</span><span class="fv">Tea, mostly</span></div>
+        <div class="fact"><span class="fk">Outlook</span><span class="fv"><span class="accent">Cautiously</span> high</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GET IN TOUCH ============ -->
+<section class="frame getintouch">
+  <h3>Think we'd have a good <em>conversation?</em></h3>
+  <a class="btn" href="home.html#sayhi">Say hi →</a>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="foot-inner">
+    <span class="sig">Drawn &amp; built by hand · <span class="accent">Hisham</span> · 2026</span>
+    <a class="totop" href="#">↑ Back to top</a>
+  </div>
+</footer>
+
+<script src="reveal.js" defer></script>
+</body>
+</html>

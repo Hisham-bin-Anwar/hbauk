@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Collapse Button Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#14130f; --bg-side:#121110; --panel:#1a1813; --panel-2:#201d16;
+    --ink:#f1efe6; --muted:#938e80; --faint:#5f5b51;
+    --grid:rgba(241,239,230,.045); --line:rgba(241,239,230,.16); --line-soft:rgba(241,239,230,.10);
+    --accent:#d2814e;
+    --sans:"Space Grotesk",system-ui,sans-serif; --serif:"Newsreader",Georgia,serif; --mono:"Space Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--sans);
+    min-height:100vh; padding:clamp(28px,5vw,72px);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:30px 30px;
+  }
+  .head{max-width:760px;margin-bottom:48px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,52px);letter-spacing:-.02em;line-height:1.05;margin-bottom:18px}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{color:var(--muted);font-size:17px;line-height:1.6;max-width:62ch}
+  .lede b{color:var(--ink);font-weight:500}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;margin-top:8px}
+
+  .card{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+  .demo{display:flex;height:184px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;position:relative}
+  .demo:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+  /* mini sidebar */
+  .m-side{
+    width:120px;flex:none;min-width:0;overflow:hidden;background:var(--bg-side);border-right:1px solid var(--line);
+    display:flex;flex-direction:column;align-items:stretch;padding:14px 12px;gap:16px;
+    transition:width .46s cubic-bezier(.55,0,.1,1),padding .46s cubic-bezier(.55,0,.1,1);
+  }
+  .demo[data-collapsed="true"] .m-side{width:60px !important;padding-left:11px !important;padding-right:11px !important}
+  .m-top{display:flex;justify-content:flex-start}
+  .demo[data-collapsed="true"] .m-top{justify-content:center}
+
+  .m-logo{font-weight:700;font-size:13px;letter-spacing:.22em;color:var(--ink);white-space:nowrap;margin-top:4px;overflow:hidden}
+  .m-logo .rest{transition:opacity .25s,max-width .46s cubic-bezier(.55,0,.1,1);display:inline-block;max-width:80px;vertical-align:bottom}
+  .demo[data-collapsed="true"] .m-logo .rest{opacity:0 !important;max-width:0 !important}
+  .m-nav{display:flex;flex-direction:column;gap:11px;margin-top:2px}
+  .m-nav i{height:7px;border-radius:3px;background:var(--line-soft);display:block;transition:width .46s cubic-bezier(.55,0,.1,1)}
+  .m-nav i:nth-child(1){width:78%}.m-nav i:nth-child(2){width:64%}.m-nav i:nth-child(3){width:70%}.m-nav i:nth-child(4){width:54%}
+  .demo[data-collapsed="true"] .m-nav i{width:100% !important}
+  .m-content{flex:1;background:
+    radial-gradient(circle at 1px 1px,var(--grid) 1px,transparent 0) 0 0/18px 18px;
+    position:relative}
+  .m-content::after{content:"";position:absolute;left:18px;top:20px;right:24px;height:8px;border-radius:4px;background:var(--line-soft)}
+
+  /* the collapse button — shared shell */
+  .cbtn{
+    width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:10px;
+    background:var(--panel-2);color:var(--muted);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:border-color .25s,color .25s,background .25s;
+  }
+  .demo:hover .cbtn{border-color:color-mix(in oklab,var(--accent) 55%,var(--line));color:var(--ink)}
+  .cbtn svg{width:21px;height:21px;display:block;overflow:visible}
+  .cbtn svg *{transform-box:fill-box}
+  .ln{stroke:currentColor;stroke-width:1.7;stroke-linecap:round;fill:none}
+  .fl{fill:currentColor}
+  .ac{stroke:var(--accent)} .acf{fill:var(--accent)}
+
+  /* transitions for moving parts */
+  .cbtn svg [data-mv]{transition:transform .44s cubic-bezier(.5,0,.12,1.02),opacity .3s}
+
+  .caption{padding:18px 20px 20px}
+  .cap-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:7px}
+  .cap-name{font-weight:600;font-size:16px;letter-spacing:-.01em}
+  .cap-tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+  .cap-desc{color:var(--muted);font-size:13.5px;line-height:1.55}
+
+  .foot{margin-top:46px;font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em}
+  .foot b{color:var(--accent)}
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="eyebrow"><span class="dot"></span> Sidebar / collapse control</div>
+    <h1>Six ways to fold a panel <em>that aren't a hamburger.</em></h1>
+    <p class="lede">Each one borrows from the drafting table instead of the generic three-dash menu. <b>Click any panel</b> to collapse and expand it — watch how the glyph behaves. Tell me a number and I'll wire it into the real sidebar.</p>
+  </div>
+
+  <div class="grid" id="grid">
+
+    <!-- 1. I-BEAM -->
+    <div class="card">
+      <div class="demo" tabindex="0" role="button" aria-label="Toggle">
+        <div class="m-side">
+          <div class="m-top">
+            <button class="cbtn" tabindex="-1" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect class="fl" data-mv x="4" y="4.4" width="16" height="2.6" rx="1" style="transform-origin:center"></rect>
+                <rect class="fl" x="10.7" y="4.4" width="2.6" height="15.2"></rect>
+                <rect class="fl" data-mv x="4" y="17" width="16" height="2.6" rx="1" style="transform-origin:center"></rect>
+              </svg>
+            </button>
+          </div>
+          <div class="m-logo">H<span class="rest">ISHAM.</span></div>
+          <div class="m-nav"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="m-content"></div>
+      </div>
+      <div class="caption">
+        <div class="cap-row"><span class="cap-name">I-Beam compression</span><span class="cap-tag">structural</span></div>
+        <p class="cap-desc">A steel I-beam cross-section. Collapsing squeezes the flanges in — the section "minimises" like load on a column.</p>
+      </div>
+    </div>
+
+    <!-- 2. DIMENSION LINE -->
+    <div class="card">
+      <div class="demo" tabindex="0" role="button" aria-label="Toggle">
+        <div class="m-side">
+          <div class="m-top">
+            <button class="cbtn" tabindex="-1" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <g data-mv class="gL" style="transform-origin:center">
+                  <line class="ln" x1="4" y1="6" x2="4" y2="18"></line>
+                  <path class="ln" d="M8.5 9.5 5 12l3.5 2.5"></path>
+                </g>
+                <line class="ln" x1="5.4" y1="12" x2="18.6" y2="12"></line>
+                <g data-mv class="gR" style="transform-origin:center">
+                  <line class="ln" x1="20" y1="6" x2="20" y2="18"></line>
+                  <path class="ln" d="M15.5 9.5 19 12l-3.5 2.5"></path>
+                </g>
+              </svg>
+            </button>
+          </div>
+          <div class="m-logo">H<span class="rest">ISHAM.</span></div>
+          <div class="m-nav"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="m-content"></div>
+      </div>
+      <div class="caption">
+        <div class="cap-row"><span class="cap-name">Dimension line</span><span class="cap-tag">annotation</span></div>
+        <p class="cap-desc">The measure-and-arrow mark from technical drawings. The witness lines slide together, literally dimensioning the panel down to its minimum.</p>
+      </div>
+    </div>
+
+    <!-- 3. BUCKLING COLUMNS -->
+    <div class="card">
+      <div class="demo" tabindex="0" role="button" aria-label="Toggle">
+        <div class="m-side">
+          <div class="m-top">
+            <button class="cbtn" tabindex="-1" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect class="fl" data-mv x="5.2" y="5" width="1.7" height="14" rx=".8" style="transform-origin:6px 19px"></rect>
+                <rect class="fl" x="11.15" y="5" width="1.7" height="14" rx=".8"></rect>
+                <rect class="fl" data-mv x="17.1" y="5" width="1.7" height="14" rx=".8" style="transform-origin:18px 19px"></rect>
+              </svg>
+            </button>
+          </div>
+          <div class="m-logo">H<span class="rest">ISHAM.</span></div>
+          <div class="m-nav"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="m-content"></div>
+      </div>
+      <div class="caption">
+        <div class="cap-row"><span class="cap-name">Buckling columns</span><span class="cap-tag">structural</span></div>
+        <p class="cap-desc">Three struts. On collapse the outer columns lean inward under "load" — a tasteful nod to Euler buckling. Playful but discipline-true.</p>
+      </div>
+    </div>
+
+    <!-- 4. CALIPER -->
+    <div class="card">
+      <div class="demo" tabindex="0" role="button" aria-label="Toggle">
+        <div class="m-side">
+          <div class="m-top">
+            <button class="cbtn" tabindex="-1" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <line class="ln" x1="4" y1="16.5" x2="20" y2="16.5"></line>
+                <line class="ln" x1="5.2" y1="7" x2="5.2" y2="16.5"></line>
+                <g data-mv class="jaw" style="transform-origin:center">
+                  <line class="ln" x1="18.8" y1="7" x2="18.8" y2="16.5"></line>
+                  <line class="ln" x1="18.8" y1="8" x2="15.4" y2="8"></line>
+                </g>
+              </svg>
+            </button>
+          </div>
+          <div class="m-logo">H<span class="rest">ISHAM.</span></div>
+          <div class="m-nav"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="m-content"></div>
+      </div>
+      <div class="caption">
+        <div class="cap-row"><span class="cap-name">Vernier caliper</span><span class="cap-tag">instrument</span></div>
+        <p class="cap-desc">The movable jaw slides along the rail to close the gap. A satisfying sliding-measurement motion — niche, mechanical, memorable.</p>
+      </div>
+    </div>
+
+    <!-- 5. FOLD SHEET -->
+    <div class="card">
+      <div class="demo" tabindex="0" role="button" aria-label="Toggle">
+        <div class="m-side">
+          <div class="m-top">
+            <button class="cbtn" tabindex="-1" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <rect class="ln" data-mv x="5" y="5" width="14" height="14" rx="1.5" style="transform-origin:5px 12px"></rect>
+                <line class="ln ac" data-mv x1="12" y1="5" x2="12" y2="19" style="transform-origin:12px 12px"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="m-logo">H<span class="rest">ISHAM.</span></div>
+          <div class="m-nav"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="m-content"></div>
+      </div>
+      <div class="caption">
+        <div class="cap-row"><span class="cap-name">Folding sheet</span><span class="cap-tag">blueprint</span></div>
+        <p class="cap-desc">A drawing sheet that folds along its crease. The page halves on collapse — the most literal "put the panel away" gesture.</p>
+      </div>
+    </div>
+
+    <!-- 6. BOLT IN SLOT -->
+    <div class="card">
+      <div class="demo" tabindex="0" role="button" aria-label="Toggle">
+        <div class="m-side">
+          <div class="m-top">
+            <button class="cbtn" tabindex="-1" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <line class="ln" x1="4.5" y1="18.5" x2="19.5" y2="18.5"></line>
+                <g data-mv class="bolt" style="transform-origin:center">
+                  <polygon class="ln" points="12,5 16.3,7.5 16.3,12.5 12,15 7.7,12.5 7.7,7.5"></polygon>
+                  <circle class="acf" cx="12" cy="10" r="1.7"></circle>
+                </g>
+              </svg>
+            </button>
+          </div>
+          <div class="m-logo">H<span class="rest">ISHAM.</span></div>
+          <div class="m-nav"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="m-content"></div>
+      </div>
+      <div class="caption">
+        <div class="cap-row"><span class="cap-name">Bolt &amp; slot</span><span class="cap-tag">mechanical</span></div>
+        <p class="cap-desc">A hex bolt that turns as the panel locks shut. The quarter-turn rotation gives a physical, fastened feeling.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="foot">Currently live on the site: <b>panel-fold + chevron</b>. Pick a number — I'll swap it in and carry the open/closed states.</p>
+
+<style id="motion">
+  /* ---- per-concept collapsed-state transforms ---- */
+  /* 1 I-beam: squeeze flanges */
+  .demo[data-collapsed="true"] .card:nth-child(1) {}
+  .demo[data-collapsed="true"] svg .fl[data-mv][rx="1"]{transform:scaleX(.34) !important}
+
+  /* 2 Dimension: witness groups slide inward */
+  .demo[data-collapsed="true"] .gL{transform:translateX(5.4px) !important}
+  .demo[data-collapsed="true"] .gR{transform:translateX(-5.4px) !important}
+
+  /* 3 Buckling: outer columns lean in */
+  .demo[data-collapsed="true"] .fl[style*="6px 19px"]{transform:rotate(20deg) !important}
+  .demo[data-collapsed="true"] .fl[style*="18px 19px"]{transform:rotate(-20deg) !important}
+
+  /* 4 Caliper: jaw slides to close */
+  .demo[data-collapsed="true"] .jaw{transform:translateX(-9.5px) !important}
+
+  /* 5 Fold: sheet halves, crease shifts */
+  .demo[data-collapsed="true"] .ln[style*="5px 12px"]{transform:scaleX(.5) !important}
+  .demo[data-collapsed="true"] .ac[style*="12px 12px"]{transform:translateX(-3.5px) scaleY(.92) !important}
+
+  /* 6 Bolt: quarter turn */
+  .demo[data-collapsed="true"] .bolt{transform:rotate(90deg) !important}
+</style>
+
+<script>
+  document.querySelectorAll('.demo').forEach(function(d){
+    function toggle(){ d.setAttribute('data-collapsed', d.getAttribute('data-collapsed')==='true' ? 'false':'true'); }
+    d.addEventListener('click', toggle);
+    d.addEventListener('keydown', function(e){ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggle(); }});
+  });
+</script>
+</body>
+</html>

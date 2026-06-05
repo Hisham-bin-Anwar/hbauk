@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Home — Hisham</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<script>
+  /* theme sync — must run before paint to avoid flash */
+  (function () {
+    function apply(t) { document.documentElement.setAttribute("data-theme", t || "dark"); }
+    apply(localStorage.getItem("theme"));
+    window.addEventListener("storage", function (e) { if (e.key === "theme") apply(e.newValue); });
+  })();
+</script>
+</head>
+<body class="content-page">
+
+<!-- ============ HERO ============ -->
+<section class="frame hero" id="top" data-section="top" data-screen-label="Home / Hero">
+  <span class="reg bl"></span><span class="reg br"></span>
+  <div class="hero-body">
+    <div class="hero-text">
+      <div class="eyebrow"><span class="dot"></span> Civil Engineering · Undergraduate · Class of 2027</div>
+      <h1 class="name">Hisham<span class="accent">.</span></h1>
+      <p class="tagline">Studying how things stand up — and occasionally <em>why they don't.</em></p>
+    </div>
+    <div class="hero-portrait">
+      <img src="assets/hisham-portrait.png" alt="Hisham" />
+    </div>
+  </div>
+</section>
+
+<!-- ============ CURRENTLY ============ -->
+<section class="frame section" id="currently" data-section="currently" data-screen-label="Home / Currently">
+  <div class="sheet-label">Currently <span class="count">— what I'm up to</span></div>
+  <div class="rows">
+    <div class="row">
+      <span class="what">Structural Analysis</span>
+      <span class="desc">Learning how forces move through a frame — and developing a healthy respect for the bending moment.</span>
+      <span class="meta">Coursework</span>
+    </div>
+    <div class="row">
+      <span class="what">This website</span>
+      <span class="desc">Designing and building the thing you're looking at. Drawn by hand, revised often.</span>
+      <span class="meta">Side project</span>
+    </div>
+    <div class="row">
+      <span class="what">Reading more</span>
+      <span class="desc">Slowly working through a stack of books that's taller than it has any right to be.</span>
+      <span class="meta">Ongoing</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS ============ -->
+<section class="frame section" id="skills" data-section="skills" data-screen-label="Home / Skills">
+  <div class="sheet-label">What I can do</div>
+  <div class="cap-ledger">
+
+    <div class="cap-line">
+      <div class="cap-cat">Programming</div>
+      <div class="cap-set">
+        <span>C++</span>
+        <span>Python</span>
+        <span>HTML / CSS</span>
+      </div>
+    </div>
+
+    <div class="cap-line">
+      <div class="cap-cat">Engineering software</div>
+      <div class="cap-set">
+        <span>AutoCAD 2D</span>
+        <span>ETABS 22</span>
+        <span>SAP2000</span>
+        <span>OpenSeesPy</span>
+      </div>
+    </div>
+
+    <div class="cap-line">
+      <div class="cap-cat">Design &amp; editing</div>
+      <div class="cap-set">
+        <span>Figma</span>
+        <span>Canva</span>
+        <span>DaVinci Resolve</span>
+        <span>MS Office</span>
+      </div>
+    </div>
+
+    <div class="cap-line">
+      <div class="cap-cat">Languages</div>
+      <div class="cap-set">
+        <span>Bengali <em class="lvl">Native</em></span>
+        <span>English <em class="lvl">Proficient</em></span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="frame section" id="projects" data-section="projects" data-screen-label="Home / Projects">
+  <div class="sheet-label">Projects</div>
+  <div class="projects">
+    <article class="project">
+      <div class="pinfo">
+        <h3>A project goes here</h3>
+        <p>Swap this for something you've built — a design, a model, a structure, an analysis. A line on what it was and what you learned.</p>
+        <div class="ptags"><span>placeholder</span><span>replace me</span></div>
+      </div>
+      <div class="ph pshot">project image</div>
+    </article>
+  </div>
+</section>
+
+<!-- ============ RESUME ============ -->
+<section class="frame section" id="resume" data-section="resume" data-screen-label="Home / Resume">
+  <div class="sheet-label">Resume</div>
+  <div class="resume-box reveal-item">
+    <div>
+      <h3>The one-page version</h3>
+      <p>Education, coursework, and what I've worked on — as a PDF. <span class="mono accent">(file coming soon)</span></p>
+    </div>
+    <a class="btn" href="resume.pdf" download>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 4 5-4M5 21h14"/></svg>
+      Download résumé
+    </a>
+  </div>
+</section>
+
+<!-- ============ SAY HI ============ -->
+<section class="frame section" id="sayhi" data-section="sayhi" data-screen-label="Home / Say Hi">
+  <div class="sheet-label">Say hi</div>
+  <div class="sayhi-wrap">
+    <div class="sayhi-intro reveal-item">
+      <h3>Got something to build, ask, or argue about?</h3>
+      <p>I'm always up for a good conversation — projects, ideas, or a book recommendation.</p>
+      <div class="direct">or email me directly — <a href="mailto:hisham@example.com">hisham@example.com</a></div>
+    </div>
+    <form class="form" id="contactForm">
+      <div class="form-row">
+        <div class="field"><label for="cf-name">Name</label><input id="cf-name" type="text" required placeholder="Your name" /></div>
+        <div class="field"><label for="cf-email">Email</label><input id="cf-email" type="email" required placeholder="you@email.com" /></div>
+      </div>
+      <div class="field"><label for="cf-msg">Message</label><textarea id="cf-msg" required placeholder="Say something…"></textarea></div>
+      <div class="form-foot">
+        <button class="btn" type="submit">Send message</button>
+        <span class="form-msg" id="formMsg">Thanks — I'll get back to you.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="foot-inner">
+    <span class="sig">Drawn &amp; built by hand · <span class="accent">Hisham</span> · 2026</span>
+    <a class="totop" href="#top">↑ Back to top</a>
+  </div>
+</footer>
+
+<script src="reveal.js" defer></script>
+<script>
+/* scroll-spy → tell the shell which section is in view */
+(function () {
+  if (window.parent === window) return;
+  var sections = Array.prototype.slice.call(document.querySelectorAll("[data-section]"));
+  if (!sections.length) return;
+  var current = null;
+  function post(id) {
+    if (id === current) return;
+    current = id;
+    try { window.parent.postMessage({ type: "om-section", id: id }, "*"); } catch (e) {}
+  }
+  var io = new IntersectionObserver(function (entries) {
+    // choose the section nearest the top that is intersecting
+    var visible = entries.filter(function (e) { return e.isIntersecting; });
+    if (!visible.length) return;
+    visible.sort(function (a, b) { return a.boundingClientRect.top - b.boundingClientRect.top; });
+    post(visible[0].target.getAttribute("data-section"));
+  }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+  sections.forEach(function (s) { io.observe(s); });
+})();
+
+/* contact form (static, friendly confirmation) */
+(function () {
+  var form = document.getElementById("contactForm");
+  if (!form) return;
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    document.getElementById("formMsg").classList.add("show");
+    form.reset();
+    setTimeout(function () { document.getElementById("formMsg").classList.remove("show"); }, 4000);
+  });
+})();
+</script>
+</body>
+</html>

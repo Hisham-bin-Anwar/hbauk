@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hisham — engineered editorial concept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #14130f;
+    --panel: #1a1813;
+    --ink: #f1efe6;
+    --muted: #938e80;
+    --faint: #5f5b51;
+    --grid: rgba(241, 239, 230, 0.045);
+    --grid-major: rgba(241, 239, 230, 0.08);
+    --line: rgba(241, 239, 230, 0.16);
+    --line-soft: rgba(241, 239, 230, 0.1);
+    --accent: #d2814e;
+    --sans: "Space Grotesk", system-ui, sans-serif;
+    --serif: "Newsreader", Georgia, serif;
+    --mono: "Space Mono", ui-monospace, monospace;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--bg); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  body {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 38px 38px;
+    background-position: -1px -1px;
+  }
+  ::selection { background: var(--accent); color: #14130f; }
+
+  .mono { font-family: var(--mono); }
+  .accent { color: var(--accent); }
+
+  /* drawing frame */
+  .frame {
+    position: relative;
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 0 clamp(20px, 4vw, 64px);
+  }
+  /* registration crosshairs at corners of the hero */
+  .reg { position: absolute; width: 16px; height: 16px; pointer-events: none; opacity: 0.7; }
+  .reg::before, .reg::after { content: ""; position: absolute; background: var(--accent); }
+  .reg::before { left: 50%; top: 0; width: 1px; height: 100%; transform: translateX(-50%); }
+  .reg::after { top: 50%; left: 0; height: 1px; width: 100%; transform: translateY(-50%); }
+  .reg.tl { top: 14px; left: 8px; } .reg.tr { top: 14px; right: 8px; }
+  .reg.bl { bottom: 14px; left: 8px; } .reg.br { bottom: 14px; right: 8px; }
+
+  /* ---------- top border header (drawing sheet edge) ---------- */
+  .sheet-top {
+    display: flex; align-items: center; justify-content: space-between;
+    font-family: var(--mono); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--muted); padding: 22px 0 18px; border-bottom: 1px solid var(--line-soft);
+  }
+  .sheet-top .mid { color: var(--faint); letter-spacing: 0.3em; }
+
+  /* ---------- HERO ---------- */
+  .hero { position: relative; min-height: calc(100vh - 4px); display: flex; flex-direction: column; }
+  .hero-body { flex: 1; display: flex; flex-direction: column; justify-content: center; padding: 6vh 0; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 14px; }
+  .eyebrow .dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+  .name {
+    font-family: var(--sans); font-weight: 700; text-transform: uppercase;
+    font-size: clamp(70px, 16vw, 232px); line-height: 0.82; letter-spacing: -0.045em;
+    margin: 22px 0 0;
+  }
+  .name .reg-a { position: relative; }
+  .name .reg-a::after { content: ""; position: absolute; right: -0.18em; bottom: 0.12em; width: 0.1em; height: 0.1em; background: var(--accent); }
+  .tagline {
+    font-family: var(--serif); font-weight: 400; font-style: italic;
+    font-size: clamp(20px, 2.7vw, 34px); line-height: 1.3; color: #ded9cc;
+    max-width: 22ch; margin: 30px 0 0;
+  }
+  .tagline em { font-style: normal; color: var(--accent); }
+
+  /* dimension annotation on the right edge of the name */
+  .dim { display: flex; align-items: center; gap: 10px; margin-top: 36px; color: var(--faint); font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; }
+  .dim .bar { height: 1px; width: 90px; background: var(--line); position: relative; }
+  .dim .bar::before, .dim .bar::after { content: ""; position: absolute; top: -3px; width: 1px; height: 7px; background: var(--line); }
+  .dim .bar::before { left: 0; } .dim .bar::after { right: 0; }
+
+  /* ---------- title block (the signature engineering element) ---------- */
+  .hero-foot { display: grid; grid-template-columns: 1fr auto; gap: 28px; align-items: end; padding-bottom: 34px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag { font-family: var(--mono); font-size: 11px; letter-spacing: 0.06em; color: var(--muted); border: 1px solid var(--line-soft); border-radius: 2px; padding: 8px 12px; transition: border-color .25s, color .25s; }
+  .tag:hover { border-color: var(--accent); color: var(--ink); }
+
+  .titleblock { border: 1px solid var(--line); display: grid; grid-template-columns: repeat(4, minmax(86px, 1fr)); background: rgba(20,19,15,0.6); backdrop-filter: blur(2px); }
+  .tb-cell { padding: 11px 14px 13px; border-right: 1px solid var(--line); }
+  .tb-cell:last-child { border-right: none; }
+  .tb-cell .k { font-family: var(--mono); font-size: 9.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+  .tb-cell .v { font-family: var(--sans); font-weight: 600; font-size: 15px; margin-top: 7px; color: var(--ink); white-space: nowrap; }
+  .tb-cell .v.acc { color: var(--accent); }
+
+  /* ---------- a section below to prove the system ---------- */
+  .section { padding: clamp(60px, 9vh, 120px) 0; border-top: 1px solid var(--line-soft); }
+  .sheet-label { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 16px; margin-bottom: 44px; }
+  .sheet-label .num { color: var(--accent); }
+  .sheet-label::after { content: ""; flex: 1; height: 1px; background: var(--line-soft); }
+  .sheet-label .count { color: var(--faint); letter-spacing: 0.1em; }
+
+  .rows { border-top: 1px solid var(--line-soft); }
+  .row { display: grid; grid-template-columns: 64px 200px 1fr auto; gap: 28px; align-items: baseline; padding: 26px 8px; border-bottom: 1px solid var(--line-soft); transition: background .25s, padding .25s; }
+  .row:hover { background: rgba(241,239,230,0.02); padding-left: 18px; }
+  .row .idx { font-family: var(--mono); font-size: 12px; color: var(--accent); }
+  .row .what { font-family: var(--sans); font-weight: 600; font-size: 21px; letter-spacing: -0.01em; }
+  .row .desc { color: var(--muted); font-size: 15px; line-height: 1.5; max-width: 46ch; }
+  .row .meta { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; color: var(--faint); text-transform: uppercase; }
+
+  .closing { padding: clamp(50px,8vh,100px) 0 90px; }
+  .closing p { font-family: var(--serif); font-size: clamp(22px, 3vw, 38px); line-height: 1.3; letter-spacing: -0.01em; max-width: 24ch; color: #ded9cc; }
+  .closing p em { font-style: italic; color: var(--accent); }
+
+  @media (max-width: 780px) {
+    .hero-foot { grid-template-columns: 1fr; gap: 22px; }
+    .titleblock { grid-template-columns: repeat(2, 1fr); }
+    .tb-cell:nth-child(2) { border-right: none; }
+    .tb-cell:nth-child(1), .tb-cell:nth-child(2) { border-bottom: 1px solid var(--line); }
+    .row { grid-template-columns: 40px 1fr; gap: 12px; }
+    .row .desc, .row .meta { grid-column: 2; }
+    .dim { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="frame hero">
+  <span class="reg tl"></span><span class="reg tr"></span>
+  <span class="reg bl"></span><span class="reg br"></span>
+
+  <div class="sheet-top">
+    <span>Personal Site</span>
+    <span class="mid">— Hisham —</span>
+    <span>Rev. 2026 · 01</span>
+  </div>
+
+  <div class="hero-body">
+    <div class="eyebrow"><span class="dot"></span> Civil Engineering · Undergraduate · Class of 2027</div>
+    <h1 class="name">Hish<span class="reg-a">a</span>m</h1>
+    <p class="tagline">Studying how things stand up — and occasionally <em>why they don't.</em></p>
+    <div class="dim"><span class="bar"></span> built &amp; maintained by hand</div>
+  </div>
+
+  <div class="hero-foot">
+    <div class="tags">
+      <span class="tag">structural analysis</span>
+      <span class="tag">concrete &amp; steel</span>
+      <span class="tag">stubborn curiosity</span>
+    </div>
+    <div class="titleblock">
+      <div class="tb-cell"><div class="k">Drawn by</div><div class="v">Hisham</div></div>
+      <div class="tb-cell"><div class="k">Discipline</div><div class="v">Civil Eng.</div></div>
+      <div class="tb-cell"><div class="k">Status</div><div class="v acc">Building</div></div>
+      <div class="tb-cell"><div class="k">Sheet</div><div class="v">01 / 04</div></div>
+    </div>
+  </div>
+</div>
+
+<div class="frame">
+  <section class="section">
+    <div class="sheet-label"><span class="num">01</span> Currently <span class="count">— 03 entries</span></div>
+    <div class="rows">
+      <div class="row">
+        <span class="idx">A.1</span>
+        <span class="what">Structural Analysis</span>
+        <span class="desc">Learning how forces move through a frame, and developing a healthy respect for the bending moment.</span>
+        <span class="meta">Coursework</span>
+      </div>
+      <div class="row">
+        <span class="idx">A.2</span>
+        <span class="what">This website</span>
+        <span class="desc">Designing and building the thing you're looking at. Drawn by hand, revised often.</span>
+        <span class="meta">Side project</span>
+      </div>
+      <div class="row">
+        <span class="idx">A.3</span>
+        <span class="what">Reading more</span>
+        <span class="desc">Slowly working through a stack that's taller than it has any right to be.</span>
+        <span class="meta">Ongoing</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="closing">
+    <p>A site for my work, my notes, and the things I'm <em>still figuring out.</em></p>
+  </section>
+</div>
+
+</body>
+</html>

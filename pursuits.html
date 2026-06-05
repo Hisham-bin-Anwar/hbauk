@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pursuits — Hisham</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<script>
+  (function () {
+    function apply(t) { document.documentElement.setAttribute("data-theme", t || "dark"); }
+    apply(localStorage.getItem("theme"));
+    window.addEventListener("storage", function (e) { if (e.key === "theme") apply(e.newValue); });
+  })();
+</script>
+</head>
+<body class="content-page">
+
+<!-- ============ HEAD ============ -->
+<section class="frame pursuits-head" data-screen-label="Pursuits / Head"></section>
+
+<!-- ============ TAB BAR (sticky) ============ -->
+<div class="tabbar">
+  <div class="tabbar-inner">
+    <button class="tab active" data-tab="diary">Diary</button>
+    <button class="tab" data-tab="btp">Beyond the Playbook</button>
+    <button class="tab" data-tab="album">Album</button>
+  </div>
+</div>
+
+<!-- ============ PANELS ============ -->
+<section class="frame">
+  <!-- DIARY -->
+  <div class="panel active" id="panel-diary">
+    <div class="diary-list">
+      <article class="diary-entry">
+        <div class="dhead">
+          <h3>The bending moment, finally</h3>
+          <div class="dmeta"><span class="dno">Entry 003</span><span class="ddate">May 2026</span></div>
+        </div>
+        <p>Something clicked in analysis today. For weeks the diagrams were just shapes I memorised; today I actually saw the forces — where the beam wants to fold and where it pushes back. Small thing. Felt huge.</p>
+      </article>
+      <article class="diary-entry placeholder">
+        <div class="dhead">
+          <h3>Placeholder entry</h3>
+          <div class="dmeta"><span class="dno">Entry 002</span><span class="ddate">— — —</span></div>
+        </div>
+        <p>Write a short, honest note here — what you did, what you wrestled with, what you noticed. The format is forgiving; just keep it real.</p>
+      </article>
+      <article class="diary-entry placeholder">
+        <div class="dhead">
+          <h3>Placeholder entry</h3>
+          <div class="dmeta"><span class="dno">Entry 001</span><span class="ddate">— — —</span></div>
+        </div>
+        <p>Another spot waiting for you. Dated entries read best when they're specific and a little unpolished.</p>
+      </article>
+    </div>
+  </div>
+
+  <!-- BTP -->
+  <div class="panel" id="panel-btp">
+    <div class="diary-list">
+      <article class="diary-entry placeholder">
+        <div class="dhead">
+          <h3>Placeholder — something off-syllabus</h3>
+          <div class="dmeta"><span class="dno">BTP 002</span><span class="ddate">— — —</span></div>
+        </div>
+        <p>This tab is for the things you learn outside the coursework: a side rabbit hole, a documentary, a skill you picked up for no reason other than curiosity.</p>
+      </article>
+      <article class="diary-entry placeholder">
+        <div class="dhead">
+          <h3>Placeholder entry</h3>
+          <div class="dmeta"><span class="dno">BTP 001</span><span class="ddate">— — —</span></div>
+        </div>
+        <p>Replace with a real one when you've got it. Same diary format, different category.</p>
+      </article>
+    </div>
+  </div>
+
+  <!-- ALBUM -->
+  <div class="panel" id="panel-album">
+    <div class="album-head" style="padding-block:0;margin-bottom:clamp(30px,4.5vh,52px)">
+      <h1>Things I pointed<br/>a camera at.</h1>
+      <p>Drop your own photos into these slots — structures, sites, travels, whatever you keep. Click any one to view it larger.</p>
+    </div>
+    <div class="masonry" id="masonry">
+      <div class="photo" data-i="0"><div class="ph" style="height:360px">photo 01</div><div class="cap">caption 01</div></div>
+      <div class="photo" data-i="1"><div class="ph" style="height:260px">photo 02</div><div class="cap">caption 02</div></div>
+      <div class="photo" data-i="2"><div class="ph" style="height:420px">photo 03</div><div class="cap">caption 03</div></div>
+      <div class="photo" data-i="3"><div class="ph" style="height:300px">photo 04</div><div class="cap">caption 04</div></div>
+      <div class="photo" data-i="4"><div class="ph" style="height:480px">photo 05</div><div class="cap">caption 05</div></div>
+      <div class="photo" data-i="5"><div class="ph" style="height:240px">photo 06</div><div class="cap">caption 06</div></div>
+      <div class="photo" data-i="6"><div class="ph" style="height:380px">photo 07</div><div class="cap">caption 07</div></div>
+      <div class="photo" data-i="7"><div class="ph" style="height:320px">photo 08</div><div class="cap">caption 08</div></div>
+      <div class="photo" data-i="8"><div class="ph" style="height:280px">photo 09</div><div class="cap">caption 09</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <span class="lb-count" id="lbCount"></span>
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+  <div class="lb-stage">
+    <div class="ph" id="lbImg">photo</div>
+    <div class="lb-cap" id="lbCap">caption</div>
+  </div>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
+</div>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot" style="margin-top:clamp(56px,9vh,116px)">
+  <div class="foot-inner">
+    <span class="sig">Drawn &amp; built by hand · <span class="accent">Hisham</span> · 2026</span>
+    <a class="totop" href="#">↑ Back to top</a>
+  </div>
+</footer>
+
+<script src="reveal.js" defer></script>
+<script>
+/* tab switching */
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll(".tab"));
+  var panels = Array.prototype.slice.call(document.querySelectorAll(".panel"));
+  tabs.forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      var id = tab.getAttribute("data-tab");
+      tabs.forEach(function (t) { t.classList.toggle("active", t === tab); });
+      panels.forEach(function (p) { p.classList.toggle("active", p.id === "panel-" + id); });
+    });
+  });
+})();
+
+/* lightbox (album tab) */
+(function () {
+  var photos = Array.prototype.slice.call(document.querySelectorAll(".photo"));
+  var lb = document.getElementById("lightbox");
+  if (!lb || !photos.length) return;
+  var lbImg = document.getElementById("lbImg");
+  var lbCap = document.getElementById("lbCap");
+  var lbCount = document.getElementById("lbCount");
+  var i = 0;
+
+  function show(n) {
+    i = (n + photos.length) % photos.length;
+    var p = photos[i];
+    lbImg.textContent = p.querySelector(".ph").textContent;
+    lbCap.textContent = p.querySelector(".cap").textContent;
+    lbCount.textContent = String(i + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0");
+  }
+  function open(n) { show(n); lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); }
+  function close() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); }
+
+  photos.forEach(function (p, n) { p.addEventListener("click", function () { open(n); }); });
+  document.getElementById("lbClose").addEventListener("click", close);
+  document.getElementById("lbPrev").addEventListener("click", function (e) { e.stopPropagation(); show(i - 1); });
+  document.getElementById("lbNext").addEventListener("click", function (e) { e.stopPropagation(); show(i + 1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(i - 1);
+    else if (e.key === "ArrowRight") show(i + 1);
+  });
+})();
+</script>
+</body>
+</html>

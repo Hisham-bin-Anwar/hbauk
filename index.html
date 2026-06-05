@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hisham — Civil Engineering</title>
+<meta name="description" content="Hisham — civil engineering undergraduate. Work, notes, and things I'm figuring out." />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<script>
+  // apply theme before paint to avoid flash
+  (function () {
+    var t = localStorage.getItem("theme") || "dark";
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
+</head>
+<body>
+
+<button class="hamburger" id="hamburger" aria-label="Open menu">
+  <span class="bars"><span></span><span></span><span></span></span>
+</button>
+<div class="scrim" id="scrim"></div>
+
+<div class="shell" id="shell">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-top">
+      <button class="collapse-btn" id="collapseBtn" aria-label="Collapse sidebar">
+        <svg class="collapse-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4.5" width="18" height="15" rx="2.5"/>
+          <line x1="9.5" y1="4.5" x2="9.5" y2="19.5"/>
+          <path class="chev" d="M16 9l-2.5 3 2.5 3"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="side-mid">
+      <a class="logo" href="home.html" target="content" data-page="home.html">HISHAM<span class="dot">.</span></a>
+
+      <nav class="nav" id="nav">
+        <a href="home.html"         target="content" data-page="home.html"><span class="lbl">Home</span></a>
+        <a href="pursuits.html"     target="content" data-page="pursuits.html"><span class="lbl">Pursuits</span></a>
+        <a href="about.html"        target="content" data-page="about.html"><span class="lbl">About</span></a>
+        <a href="home.html#sayhi"     target="content" data-section="sayhi"><span class="lbl">Say Hi</span></a>
+      </nav>
+
+      <div class="side-foot">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 1 0 9.8 9.8Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.1 5.1l1.4 1.4M17.5 17.5l1.4 1.4M18.9 5.1l-1.4 1.4M6.5 17.5l-1.4 1.4"/></svg>
+        <span class="ttlbl"><span class="moon-l">Dark</span><span class="sun-l" style="display:none">Light</span></span>
+      </button>
+
+      <div class="socials">
+        <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17 4.6 18 4.9 18 4.9c.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5Z"/></svg>
+        </a>
+        <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33 0-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .77 0 1.73v20.54C0 23.23.8 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+        </a>
+        <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.5 15.5v-7l6.3 3.5-6.3 3.5z"/></svg>
+        </a>
+      </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="content-wrap">
+    <iframe class="content" id="content" name="content" src="home.html" title="Page content"></iframe>
+  </div>
+</div>
+
+<div id="tweaks-root"></div>
+
+<script>
+(function () {
+  var shell = document.getElementById("shell");
+  var sidebar = document.getElementById("sidebar");
+  var iframe = document.getElementById("content");
+  var nav = document.getElementById("nav");
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll("[data-page], [data-section]"));
+
+  /* ---------- theme ---------- */
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t);
+    var moonL = document.querySelector(".moon-l"), sunL = document.querySelector(".sun-l");
+    if (moonL && sunL) { moonL.style.display = t === "light" ? "none" : "inline"; sunL.style.display = t === "light" ? "inline" : "none"; }
+    try { iframe.contentDocument.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  }
+  applyTheme(localStorage.getItem("theme") || "dark");
+  document.getElementById("themeToggle").addEventListener("click", function () {
+    var next = (localStorage.getItem("theme") || "dark") === "dark" ? "light" : "dark";
+    localStorage.setItem("theme", next);
+    applyTheme(next);
+  });
+
+  /* ---------- collapse (mini) ---------- */
+  function applyMini() {
+    var isMini = shell.classList.contains("mini");
+    try {
+      var r = iframe.contentDocument && iframe.contentDocument.documentElement;
+      if (r) { if (isMini) r.setAttribute("data-shell-mini", ""); else r.removeAttribute("data-shell-mini"); }
+    } catch (e) {}
+  }
+  if (localStorage.getItem("sidebar") === "mini") shell.classList.add("mini");
+  document.getElementById("collapseBtn").addEventListener("click", function () {
+    shell.classList.toggle("mini");
+    localStorage.setItem("sidebar", shell.classList.contains("mini") ? "mini" : "full");
+    applyMini();
+  });
+
+  /* ---------- mobile drawer ---------- */
+  var scrim = document.getElementById("scrim");
+  function openNav() { shell.classList.add("nav-open"); scrim.classList.add("show"); }
+  function closeNav() { shell.classList.remove("nav-open"); scrim.classList.remove("show"); }
+  document.getElementById("hamburger").addEventListener("click", openNav);
+  scrim.addEventListener("click", closeNav);
+
+  /* ---------- active nav highlight ---------- */
+  function clearActive() { navLinks.forEach(function (a) { a.classList.remove("active"); }); }
+  function setPageActive(file) {
+    clearActive();
+    navLinks.forEach(function (a) { if (a.getAttribute("data-page") === file) a.classList.add("active"); });
+  }
+  function setSectionActive(id) {
+    clearActive();
+    navLinks.forEach(function (a) { if (a.getAttribute("data-section") === id) a.classList.add("active"); });
+  }
+
+  function currentFile() {
+    try {
+      var p = iframe.contentWindow.location.pathname;
+      return decodeURIComponent(p.split("/").pop()) || "home.html";
+    } catch (e) { return null; }
+  }
+
+  /* ---------- nav clicks: fade + close drawer ---------- */
+  nav.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (!a) return;
+    var href = a.getAttribute("href");
+    var targetFile = href.split("#")[0];
+    var same = targetFile === currentFile();
+    if (!same) {
+      iframe.classList.add("fading");
+      setTimeout(function () { iframe.classList.remove("fading"); }, 1200); // fallback
+    }
+    if (window.matchMedia("(max-width: 980px)").matches) closeNav();
+  });
+
+  /* ---------- iframe load ---------- */
+  iframe.addEventListener("load", function () {
+    iframe.classList.remove("fading");
+    try { iframe.contentDocument.documentElement.setAttribute("data-theme", localStorage.getItem("theme") || "dark"); } catch (e) {}
+    try { if (window.__reapplyTweaks) window.__reapplyTweaks(); } catch (e) {}
+    applyMini();
+    var file = currentFile();
+    if (file && file !== "home.html") setPageActive(file);
+    else {
+      // home: highlight by hash if present, else clear
+      var hash = "";
+      try { hash = (iframe.contentWindow.location.hash || "").replace("#", ""); } catch (e) {}
+      if (hash) setSectionActive(hash); else { clearActive(); setPageActive("home.html"); }
+    }
+  });
+
+  /* ---------- scroll-spy messages from home.html ---------- */
+  window.addEventListener("message", function (e) {
+    if (!e.data || e.data.type !== "om-section") return;
+    if (currentFile() !== "home.html") return;
+    if (e.data.id === "top") { clearActive(); setPageActive("home.html"); }
+    else setSectionActive(e.data.id);
+  });
+})();
+</script>
+
+<!-- ============ TWEAKS ============ -->
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel">
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "accent": "#d2814e",
+  "texture": "blueprint",
+  "voice": "engineered"
+}/*EDITMODE-END*/;
+
+// accent hex -> contrasting "ink" used for text/icons sitting ON the accent fill
+const ACCENT_INK = {
+  "#d2814e": "#14130f", // Terracotta
+  "#4a78b5": "#ffffff", // Blueprint
+  "#6f8f5f": "#0f140d", // Sage
+  "#9a948a": "#16140f"  // Graphite
+};
+
+function applyToRoot(r, t) {
+  if (!r) return;
+  if (t.accent) {
+    r.style.setProperty("--accent", t.accent);
+    r.style.setProperty("--accent-ink", ACCENT_INK[t.accent] || "#ffffff");
+  }
+  r.setAttribute("data-surface", t.texture || "blueprint");
+  r.setAttribute("data-voice", t.voice || "engineered");
+}
+function iframeRoot() {
+  var ifr = document.getElementById("content");
+  try { return ifr && ifr.contentDocument && ifr.contentDocument.documentElement; }
+  catch (e) { return null; }
+}
+function applyTweaks(t) {
+  window.__tweaks = t;
+  applyToRoot(document.documentElement, t);
+  applyToRoot(iframeRoot(), t);
+}
+// re-apply to the iframe doc after navigation (called from the load handler)
+window.__reapplyTweaks = function () {
+  if (window.__tweaks) applyToRoot(iframeRoot(), window.__tweaks);
+};
+
+function TweaksApp() {
+  const [t, setTweak] = useTweaks(TWEAK_DEFAULTS);
+  React.useEffect(() => { applyTweaks(t); }, [t]);
+  return (
+    <TweaksPanel title="Tweaks">
+      <TweakSection label="Accent" />
+      <TweakColor label="Palette" value={t.accent}
+        options={["#d2814e", "#4a78b5", "#6f8f5f", "#9a948a"]}
+        onChange={(v) => setTweak("accent", v)} />
+      <TweakSection label="Surface" />
+      <TweakRadio label="Texture" value={t.texture}
+        options={[{value:"blueprint",label:"Blueprint"},{value:"plain",label:"Plain"},{value:"graph",label:"Graph"}]}
+        onChange={(v) => setTweak("texture", v)} />
+      <TweakSection label="Display voice" />
+      <TweakRadio label="Type" value={t.voice}
+        options={[{value:"engineered",label:"Engineered"},{value:"editorial",label:"Editorial"},{value:"technical",label:"Technical"}]}
+        onChange={(v) => setTweak("voice", v)} />
+    </TweaksPanel>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById("tweaks-root")).render(<TweaksApp />);
+</script>
+</body>
+</html>

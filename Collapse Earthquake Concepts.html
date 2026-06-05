@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Collapse — Earthquake Concepts</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#14130f; --bg-side:#121110; --panel:#1a1813; --panel-2:#201d16;
+    --ink:#f1efe6; --muted:#938e80; --faint:#5f5b51;
+    --grid:rgba(241,239,230,.045); --line:rgba(241,239,230,.16); --line-soft:rgba(241,239,230,.10);
+    --accent:#d2814e;
+    --sans:"Space Grotesk",system-ui,sans-serif; --serif:"Newsreader",Georgia,serif; --mono:"Space Mono",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    background:var(--bg); color:var(--ink); font-family:var(--sans);
+    min-height:100vh; padding:clamp(28px,5vw,72px);
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:30px 30px;
+  }
+  .head{max-width:780px;margin-bottom:46px}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+  h1{font-family:var(--serif);font-weight:500;font-size:clamp(34px,5vw,52px);letter-spacing:-.02em;line-height:1.05;margin-bottom:18px}
+  h1 em{font-style:italic;color:var(--accent)}
+  .lede{color:var(--muted);font-size:17px;line-height:1.6;max-width:64ch}
+  .lede b{color:var(--ink);font-weight:500}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:22px;margin-top:8px}
+  .card{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+  .demo{display:flex;height:184px;border-bottom:1px solid var(--line);cursor:pointer;user-select:none}
+  .demo:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+
+  .m-side{
+    width:120px;flex:none;min-width:0;overflow:hidden;background:var(--bg-side);border-right:1px solid var(--line);
+    display:flex;flex-direction:column;align-items:stretch;padding:14px 12px;gap:16px;
+    transition:width .5s cubic-bezier(.55,0,.1,1),padding .5s cubic-bezier(.55,0,.1,1);
+  }
+  .demo[data-collapsed="true"] .m-side{width:60px !important;padding-left:11px !important;padding-right:11px !important}
+  .m-top{display:flex;justify-content:flex-start}
+  .demo[data-collapsed="true"] .m-top{justify-content:center}
+
+  .m-logo{font-weight:700;font-size:13px;letter-spacing:.22em;color:var(--ink);white-space:nowrap;margin-top:4px;overflow:hidden}
+  .m-logo .rest{transition:opacity .25s,max-width .5s cubic-bezier(.55,0,.1,1);display:inline-block;max-width:80px;vertical-align:bottom}
+  .demo[data-collapsed="true"] .m-logo .rest{opacity:0 !important;max-width:0 !important}
+  .m-nav{display:flex;flex-direction:column;gap:11px;margin-top:2px}
+  .m-nav i{height:7px;border-radius:3px;background:var(--line-soft);display:block;transition:width .5s cubic-bezier(.55,0,.1,1)}
+  .m-nav i:nth-child(1){width:78%}.m-nav i:nth-child(2){width:64%}.m-nav i:nth-child(3){width:70%}.m-nav i:nth-child(4){width:54%}
+  .demo[data-collapsed="true"] .m-nav i{width:100% !important}
+  .m-content{flex:1;background:radial-gradient(circle at 1px 1px,var(--grid) 1px,transparent 0) 0 0/18px 18px;position:relative}
+  .m-content::after{content:"";position:absolute;left:18px;top:20px;right:24px;height:8px;border-radius:4px;background:var(--line-soft)}
+
+  .cbtn{
+    width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:10px;
+    background:var(--panel-2);color:var(--muted);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    transition:border-color .25s,color .25s,background .25s;
+  }
+  .demo:hover .cbtn{border-color:color-mix(in oklab,var(--accent) 55%,var(--line));color:var(--ink)}
+  @media (prefers-reduced-motion:no-preference){
+    .demo:hover .cbtn{animation:tremor .32s linear infinite}
+  }
+  @keyframes tremor{
+    0%,100%{transform:translate(0,0)}
+    20%{transform:translate(-.8px,.6px)}
+    40%{transform:translate(.7px,-.7px)}
+    60%{transform:translate(-.6px,-.5px)}
+    80%{transform:translate(.6px,.7px)}
+  }
+  .cbtn svg{width:21px;height:21px;display:block;overflow:visible}
+  .cbtn svg *{transform-box:fill-box}
+  .ln{stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none}
+  .fl{fill:currentColor}
+  .acf{fill:var(--accent)} .acs{stroke:var(--accent)}
+  .cbtn svg [data-mv]{transition:transform .5s cubic-bezier(.45,0,.12,1.05),opacity .3s}
+
+  .caption{padding:18px 20px 20px}
+  .cap-row{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:7px}
+  .cap-name{font-weight:600;font-size:16px;letter-spacing:-.01em}
+  .cap-tag{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);white-space:nowrap}
+  .cap-desc{color:var(--muted);font-size:13.5px;line-height:1.55}
+  .foot{margin-top:46px;font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em}
+  .foot b{color:var(--accent)}
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="eyebrow"><span class="dot"></span> Sidebar / collapse · seismic set</div>
+    <h1>Fold the panel like the <em>ground just moved.</em></h1>
+    <p class="lede">Six earthquake-themed collapse controls. Minimising "settles" the quake; expanding sets it off again. <b>Click any panel</b> to toggle — and hover the button for a faint tremor. Tell me which number to wire into the real sidebar.</p>
+  </div>
+
+  <div class="grid">
+
+    <!-- 1. SEISMOGRAPH -->
+    <div class="card">
+      <div class="demo" tabindex="0" role="button" aria-label="Toggle">
+        <div class="m-side">
+          <div class="m-top">
+            <button class="cbtn" tabindex="-1" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <path class="ln" data-mv d="M2 12 H7 l1.4 -7 l1.6 12.5 l1.5 -9 l1.4 5 H22"></path>
+              </svg>
+            </button>
+          </div>
+          <div class="m-logo">H<span class="rest">ISHAM.</span></div>
+          <div class="m-nav"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="m-content"></div>
+      </div>
+      <div class="caption">
+        <div class="cap-row"><span class="cap-name">Seismograph</span><span class="cap-tag">trace</span></div>
+        <p class="cap-desc">A live seismic trace that flattens to a calm baseline when you minimise — the panel "settles." The signature earthquake glyph.</p>
+      </div>
+    </div>
+
+    <!-- 2. EPICENTER RINGS -->
+    <div class="card">
+      <div class="demo" tabindex="0" role="button" aria-label="Toggle">
+        <div class="m-side">
+          <div class="m-top">
+            <button class="cbtn" tabindex="-1" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <circle class="ln" data-mv cx="12" cy="12" r="9.2"></circle>
+                <circle class="ln" data-mv cx="12" cy="12" r="5.6"></circle>
+                <circle class="acf" cx="12" cy="12" r="2"></circle>
+              </svg>
+            </button>
+          </div>
+          <div class="m-logo">H<span class="rest">ISHAM.</span></div>
+          <div class="m-nav"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="m-content"></div>
+      </div>
+      <div class="caption">
+        <div class="cap-row"><span class="cap-name">Epicenter rings</span><span class="cap-tag">waves</span></div>
+        <p class="cap-desc">Concentric shockwaves radiating from the focus. Collapsing pulls the energy back into the epicentre dot.</p>
+      </div>
+    </div>
+
+    <!-- 3. FAULT SLIP -->
+    <div class="card">
+      <div class="demo" tabindex="0" role="button" aria-label="Toggle">
+        <div class="m-side">
+          <div class="m-top">
+            <button class="cbtn" tabindex="-1" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <line class="ln acs" x1="12" y1="3.5" x2="12" y2="20.5" stroke-dasharray="2 2.4" opacity=".7"></line>
+                <line class="ln" data-mv x1="3" y1="12" x2="11" y2="12"></line>
+                <line class="ln" data-mv x1="13" y1="12" x2="21" y2="12"></line>
+              </svg>
+            </button>
+          </div>
+          <div class="m-logo">H<span class="rest">ISHAM.</span></div>
+          <div class="m-nav"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="m-content"></div>
+      </div>
+      <div class="caption">
+        <div class="cap-row"><span class="cap-name">Fault slip</span><span class="cap-tag">strike-slip</span></div>
+        <p class="cap-desc">Two ground blocks shear past a fault line. The halves offset vertically on collapse — pure geology.</p>
+      </div>
+    </div>
+
+    <!-- 4. RICHTER BARS -->
+    <div class="card">
+      <div class="demo" tabindex="0" role="button" aria-label="Toggle">
+        <div class="m-side">
+          <div class="m-top">
+            <button class="cbtn" tabindex="-1" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <line class="ln" x1="3" y1="20" x2="21" y2="20" opacity=".5"></line>
+                <rect class="fl bar" data-mv x="4.3" y="13" width="2.1" height="7" rx=".7"></rect>
+                <rect class="fl bar" data-mv x="8.6" y="8" width="2.1" height="12" rx=".7"></rect>
+                <rect class="acf bar" data-mv x="12.9" y="4" width="2.1" height="16" rx=".7"></rect>
+                <rect class="fl bar" data-mv x="17.2" y="10" width="2.1" height="10" rx=".7"></rect>
+              </svg>
+            </button>
+          </div>
+          <div class="m-logo">H<span class="rest">ISHAM.</span></div>
+          <div class="m-nav"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="m-content"></div>
+      </div>
+      <div class="caption">
+        <div class="cap-row"><span class="cap-name">Richter bars</span><span class="cap-tag">magnitude</span></div>
+        <p class="cap-desc">A magnitude readout that drops as the tremor subsides. Minimised = low reading, expanded = the big one.</p>
+      </div>
+    </div>
+
+    <!-- 5. STORY DRIFT -->
+    <div class="card">
+      <div class="demo" tabindex="0" role="button" aria-label="Toggle">
+        <div class="m-side">
+          <div class="m-top">
+            <button class="cbtn" tabindex="-1" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <line class="ln" x1="5" y1="21" x2="19" y2="21" opacity=".5"></line>
+                <g class="tower" data-mv style="transform-origin:center bottom">
+                  <rect class="ln" x="8" y="4" width="8" height="17" rx="1"></rect>
+                  <line class="ln" x1="8" y1="9.7" x2="16" y2="9.7"></line>
+                  <line class="ln" x1="8" y1="15.4" x2="16" y2="15.4"></line>
+                </g>
+              </svg>
+            </button>
+          </div>
+          <div class="m-logo">H<span class="rest">ISHAM.</span></div>
+          <div class="m-nav"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="m-content"></div>
+      </div>
+      <div class="caption">
+        <div class="cap-row"><span class="cap-name">Story drift</span><span class="cap-tag">structural</span></div>
+        <p class="cap-desc">A multi-storey frame that racks under seismic load. The building leans into inter-storey drift on collapse.</p>
+      </div>
+    </div>
+
+    <!-- 6. SEISMOMETER -->
+    <div class="card">
+      <div class="demo" tabindex="0" role="button" aria-label="Toggle">
+        <div class="m-side">
+          <div class="m-top">
+            <button class="cbtn" tabindex="-1" aria-hidden="true">
+              <svg viewBox="0 0 24 24">
+                <line class="ln" x1="5" y1="4.5" x2="19" y2="4.5"></line>
+                <g class="pend" data-mv style="transform-origin:center top">
+                  <line class="ln" x1="12" y1="4.5" x2="12" y2="15"></line>
+                  <circle class="acf" cx="12" cy="17.5" r="3.1"></circle>
+                </g>
+              </svg>
+            </button>
+          </div>
+          <div class="m-logo">H<span class="rest">ISHAM.</span></div>
+          <div class="m-nav"><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="m-content"></div>
+      </div>
+      <div class="caption">
+        <div class="cap-row"><span class="cap-name">Seismometer</span><span class="cap-tag">instrument</span></div>
+        <p class="cap-desc">The suspended mass of a seismometer swings off-centre as the ground shifts. Mechanical and unmistakably seismic.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <p class="foot">Currently live on the site: <b>panel-fold + chevron</b>. Pick a number — I'll swap it in with full open / closed states.</p>
+
+<style id="motion">
+  /* 1 Seismograph: trace flattens to calm baseline */
+  .demo[data-collapsed="true"] .ln[data-mv][d]{transform:scaleY(.05) !important}
+  /* 2 Epicenter: rings contract to the focus */
+  .demo[data-collapsed="true"] circle[data-mv][r="9.2"]{transform:scale(.32) !important;opacity:.55}
+  .demo[data-collapsed="true"] circle[data-mv][r="5.6"]{transform:scale(.5) !important}
+  /* 3 Fault slip: blocks shear */
+  .demo[data-collapsed="true"] line[data-mv][x1="3"]{transform:translateY(-3px) !important}
+  .demo[data-collapsed="true"] line[data-mv][x1="13"]{transform:translateY(3px) !important}
+  /* 4 Richter: magnitude subsides */
+  .demo[data-collapsed="true"] .bar{transform:scaleY(.26) !important;transform-origin:center bottom}
+  /* 5 Story drift: building racks */
+  .demo[data-collapsed="true"] .tower{transform:skewX(15deg) !important}
+  /* 6 Seismometer: mass swings */
+  .demo[data-collapsed="true"] .pend{transform:rotate(24deg) !important}
+</style>
+
+<script>
+  document.querySelectorAll('.demo').forEach(function(d){
+    function toggle(){ d.setAttribute('data-collapsed', d.getAttribute('data-collapsed')==='true' ? 'false':'true'); }
+    d.addEventListener('click', toggle);
+    d.addEventListener('keydown', function(e){ if(e.key===' '||e.key==='Enter'){ e.preventDefault(); toggle(); }});
+  });
+</script>
+</body>
+</html>

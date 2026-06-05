@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Album — Hisham</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+<script>
+  (function () {
+    function apply(t) { document.documentElement.setAttribute("data-theme", t || "dark"); }
+    apply(localStorage.getItem("theme"));
+    window.addEventListener("storage", function (e) { if (e.key === "theme") apply(e.newValue); });
+  })();
+</script>
+</head>
+<body class="content-page">
+
+<!-- ============ HEAD ============ -->
+<section class="frame album-head" data-screen-label="Album / Head">
+  <div class="eyebrow" style="margin-bottom:24px"><span class="dot"></span> Album</div>
+  <h1>Things I pointed<br/>a camera at.</h1>
+  <p>Drop your own photos into these slots — structures, sites, travels, whatever you keep. Click any one to view it larger.</p>
+</section>
+
+<!-- ============ GRID ============ -->
+<section class="frame">
+  <div class="masonry" id="masonry">
+    <div class="photo" data-i="0"><div class="ph" style="height:360px">photo 01</div><div class="cap">caption 01</div></div>
+    <div class="photo" data-i="1"><div class="ph" style="height:260px">photo 02</div><div class="cap">caption 02</div></div>
+    <div class="photo" data-i="2"><div class="ph" style="height:420px">photo 03</div><div class="cap">caption 03</div></div>
+    <div class="photo" data-i="3"><div class="ph" style="height:300px">photo 04</div><div class="cap">caption 04</div></div>
+    <div class="photo" data-i="4"><div class="ph" style="height:480px">photo 05</div><div class="cap">caption 05</div></div>
+    <div class="photo" data-i="5"><div class="ph" style="height:240px">photo 06</div><div class="cap">caption 06</div></div>
+    <div class="photo" data-i="6"><div class="ph" style="height:380px">photo 07</div><div class="cap">caption 07</div></div>
+    <div class="photo" data-i="7"><div class="ph" style="height:320px">photo 08</div><div class="cap">caption 08</div></div>
+    <div class="photo" data-i="8"><div class="ph" style="height:280px">photo 09</div><div class="cap">caption 09</div></div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot" style="margin-top:clamp(40px,7vh,90px)">
+  <div class="foot-inner">
+    <span class="sig">Drawn &amp; built by hand · <span class="accent">Hisham</span> · 2026</span>
+    <a class="totop" href="#">↑ Back to top</a>
+  </div>
+</footer>
+
+<!-- ============ LIGHTBOX ============ -->
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <span class="lb-count" id="lbCount"></span>
+  <button class="lb-close" id="lbClose" aria-label="Close">✕</button>
+  <button class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">‹</button>
+  <div class="lb-stage">
+    <div class="ph" id="lbImg">photo</div>
+    <div class="lb-cap" id="lbCap">caption</div>
+  </div>
+  <button class="lb-btn lb-next" id="lbNext" aria-label="Next">›</button>
+</div>
+
+<script src="reveal.js" defer></script>
+<script>
+/* lightbox */
+(function () {
+  var photos = Array.prototype.slice.call(document.querySelectorAll(".photo"));
+  var lb = document.getElementById("lightbox");
+  var lbImg = document.getElementById("lbImg");
+  var lbCap = document.getElementById("lbCap");
+  var lbCount = document.getElementById("lbCount");
+  var i = 0;
+
+  function show(n) {
+    i = (n + photos.length) % photos.length;
+    var p = photos[i];
+    lbImg.textContent = p.querySelector(".ph").textContent;
+    lbCap.textContent = p.querySelector(".cap").textContent;
+    lbCount.textContent = String(i + 1).padStart(2, "0") + " / " + String(photos.length).padStart(2, "0");
+  }
+  function open(n) { show(n); lb.classList.add("open"); lb.setAttribute("aria-hidden", "false"); }
+  function close() { lb.classList.remove("open"); lb.setAttribute("aria-hidden", "true"); }
+
+  photos.forEach(function (p, n) { p.addEventListener("click", function () { open(n); }); });
+  document.getElementById("lbClose").addEventListener("click", close);
+  document.getElementById("lbPrev").addEventListener("click", function (e) { e.stopPropagation(); show(i - 1); });
+  document.getElementById("lbNext").addEventListener("click", function (e) { e.stopPropagation(); show(i + 1); });
+  lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
+  document.addEventListener("keydown", function (e) {
+    if (!lb.classList.contains("open")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(i - 1);
+    else if (e.key === "ArrowRight") show(i + 1);
+  });
+})();
+</script>
+</body>
+</html>
